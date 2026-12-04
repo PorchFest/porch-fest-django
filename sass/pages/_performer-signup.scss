@@ -8,6 +8,25 @@ main.performer-signup{
     padding: 1rem 0;
     p,h1{margin:0;}
     p{margin-bottom: 1rem;}
+    .heads-up{
+        background-color: $color-text-accent;
+        font-size: 1.5rem;
+        padding: 2rem 1rem;
+        border-radius: 1rem;
+        text-align: center;
+        img{
+            width: 20px;
+            margin-top: -10px;
+            position: relative;
+            top: -5px;
+            left: -1px;
+        }
+        a{
+            color: black;
+            text-decoration: underline;
+            font-weight: 500;
+        }
+    }
     @include header;
     form.performer-signup-form{
         max-width: 600px;
