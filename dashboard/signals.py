@@ -13,7 +13,7 @@ def send_invitation_email(sender, instance, created, **kwargs):
             'invite_link': invite_link,
         })
         email = EmailMessage(
-            subject="Welcome to 2026 Tower Porchfest – Important Dates & Host Information",
+            subject="Welcome to 2026 Tower Porchfest",
             body=html,
             from_email="Tower Porchfest <info@towerporchfest.org>",
             to=[instance.email],

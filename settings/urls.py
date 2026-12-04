@@ -10,6 +10,7 @@ admin.site.site_title			= 'Porchfest'
 urlpatterns = [
 	path('', include('website.urls')),
     path('map/', include('porches.urls')),
+    path('performers/', include('performers.urls')),
     path('plan-your-day/', include('planyourday.urls')),
     path('dashboard/', include('dashboard.urls')),
     path('porchfestpeeps/', admin.site.urls),

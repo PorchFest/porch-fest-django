@@ -1,0 +1,7 @@
+{% extends "layout/base.html" %}
+{% load static %}
+{% block title %}{{ porch.name }}{% endblock %}
+{% block mainclass %}page-porch-styles{% endblock %}
+{% block content %}
+	{% include "components/porches/porch.html" %}
+{% endblock %}

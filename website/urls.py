@@ -12,6 +12,6 @@ urlpatterns = [
     path('performer-signup/', views.performer_signup, name='performer-signup'),
     path('porches/', views.list_porch, name='list-porch'),
     path('porches/<slug:slug>/', views.porch_page, name='porch_page'),
-    path('performers/<slug:slug>/', views.performer_page, name='performer_page'),
+    path('performer/<slug:slug>/', views.performer_page, name='performer_page'),
     path('add-performance/', views.add_performance, name='add_performance_porch')
 ]

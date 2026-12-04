@@ -3,6 +3,7 @@ from django.conf                    import settings
 from django.contrib.auth.models     import User
 from django.db                      import models
 from phonenumber_field.modelfields  import PhoneNumberField
+from django.utils.text              import slugify
 
 class Genre(models.Model):
     name = models.CharField(max_length=100)

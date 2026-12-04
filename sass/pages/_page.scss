@@ -6,6 +6,10 @@ main.page{
     margin: 1rem 0;
     min-height: calc(100vh - 240px);
     font-family: $font__text;
+    // background-color: blue;
+    .wrapper-standard{
+        padding: 0 1rem;
+    }
     .content{
         grid-column: 2;
         display: flex;
