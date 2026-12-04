@@ -76,12 +76,11 @@ def dashboard(request):
     porches = Porch.objects.filter(
         user=request.user,
     ).distinct()
-    if Performer.objects.filter(created_by=request.user).exists():
-        has_performer = True
-        performers = Performer.objects.filter(created_by=request.user)
-    elif Performer.objects.filter(user=request.user).exists():
-        has_performer = True
-        performers = Performer.objects.filter(user=request.user)
+    performers = Performer.objects.filter(
+        created_by=request.user
+    ) | Performer.objects.filter(
+        user=request.user
+    )
     return render(request, 'dashboard/dashboard.html', {'porches': porches, 'has_porch': has_porch if 'has_porch' in locals() else False, 'performers': performers})
 
 @login_required

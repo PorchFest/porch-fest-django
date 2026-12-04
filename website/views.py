@@ -3,7 +3,7 @@ from django.views.generic 	import TemplateView
 from .forms					import PorchInterestForm, PorchSignupForm, PerformerSignupForm
 from .models				import Sponsor
 from porches.models         import TempUpload, Porch, Performer, Performance
-from dashboard.models      import Invitation
+from dashboard.models       import Invitation
 from pathlib                import Path
 from django.core.files.base import ContentFile
 from django.core.mail       import EmailMessage
@@ -13,7 +13,7 @@ from planyourday.views      import get_or_create_itinerary
 def index(request):
     sponsors 	= Sponsor.objects.filter(is_active=True).order_by("level", "name")
     form		= PorchSignupForm()
-    return render(request, 'website/front-page/index.html', {"sponsors": sponsors, 'form': form})
+    return render(request, 'pages/front-page/index.html', {"sponsors": sponsors, 'form': form})
 
 def performer_signup(request):
     temp_image = None
@@ -25,15 +25,15 @@ def performer_signup(request):
                 email=form.cleaned_data["email"],
                 performer=performer
             )
-            return render(request, 'performer-signup-page/success.html')
+            return render(request, 'pages/performer-signup-page/success.html')
         else:
-            return render(request, 'performer-signup-page/form.html', {
+            return render(request, 'pages/performer-signup-page/form.html', {
                 "form": form,
                 "temp_image": temp_image,
             })        
     else:
         form = PerformerSignupForm()
-    return render(request, 'performer-signup-page/performer-signup.html', {
+    return render(request, 'pages/performer-signup-page/performer-signup.html', {
         "form": form,
         "temp_image": temp_image,
     })
