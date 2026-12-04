@@ -81,7 +81,19 @@ def dashboard(request):
     ) | Performer.objects.filter(
         user=request.user
     )
-    return render(request, 'dashboard/dashboard.html', {'porches': porches, 'has_porch': has_porch if 'has_porch' in locals() else False, 'performers': performers})
+    is_porch_host = (
+        request.user.is_authenticated and request.user.groups.filter(name="Porch Host").exists()
+    )
+    return render(request, 'dashboard/dashboard.html', {'porches': porches, 'has_porch': has_porch if 'has_porch' in locals() else False, 'performers': performers, 'is_porch_host': is_porch_host})
+
+def your_view(request):
+    is_porch_host = (
+        request.user.is_authenticated
+        and request.user.groups.filter(name="Porch Host").exists()
+    )
+    return render(request, "your_template.html", {
+        "is_porch_host": is_porch_host,
+    })
 
 @login_required
 def performer_edit(request, pk):
