@@ -68,7 +68,7 @@ def porch_signup(request):
             )
             email.content_subtype = "html"
             email.send(fail_silently=False)
-            return render(request, 'website/porch-signup-page/success.html')
+            return render(request, 'pages/porch-signup-page/success.html')
         else:
             if "porch_picture" in request.FILES:
                 temp_image = TempUpload.objects.create(
@@ -77,7 +77,7 @@ def porch_signup(request):
     else:
         form = PorchSignupForm()
 
-    return render(request, 'website/porch-signup-page/porch-signup.html', {
+    return render(request, 'pages/porch-signup-page/porch-signup.html', {
         'form': form,
         "temp_image": temp_image,
     })
@@ -137,7 +137,7 @@ def add_performance(request):
     return render(request, "website/porch-page/performance-detail-update.html", context)
 
 def list_porch(request):
-    porches = Porch.objects.filter(approved=True).order_by("name")
+    porches = Porch.objects.filter(status=Porch.Status.ACTIVE).order_by("name")
     return render(request, 'website/list-porch.html', {"porches": porches})
 
 def about(request):

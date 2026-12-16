@@ -85,20 +85,20 @@ class PorchAdmin(admin.ModelAdmin):
     list_display			= ('name', 'number', 'owner_name', 'street_address', 'created_at',)
     list_editable           = ('number',)
     search_fields 			= ('name', 'owner_name', 'owner_email', 'street_address', 'performances__performer__name')
-    list_filter 			= ('approved', 'created_at', HasCoordinatesFilter, HasInvitationFilter, HasPerformancesFilter)
+    list_filter 			= ('status', 'created_at', HasCoordinatesFilter, HasInvitationFilter, HasPerformancesFilter)
     formfield_overrides		= {
         models.PointField: {"widget": GoogleMapPointFieldWidget},
     }
     inlines 				= [PerformanceInline, InvitationInline]
     ordering				= ('-created_at',)
-    actions                 = ['export_as_csv', 'approve_porches']
+    actions                 = ['export_as_csv']
 
     class Media:
         js 					= ('porches/js/porch-admin.js',)
         css					= {'all':['admin/css/porch-admin.css']}
-    def approve_porches(self, request, queryset):
-        queryset.update(approved=True)
-    approve_porches.short_description = "Approve selected porches"
+    # def active_porches(self, request, queryset):
+    #     queryset.update(status=ACTIVE)
+    # active_porches.short_description = "Approve selected porches"
     def export_as_csv(self, request, queryset):
         response = HttpResponse(content_type='text/csv')
         response['Content-Disposition'] = 'attachment; filename="porches.csv"'
@@ -125,22 +125,22 @@ class PorchAdmin(admin.ModelAdmin):
         return response
     export_as_csv.short_description = "Export selected Porch to CSV"
   
-class PorchApprovedFilter(admin.SimpleListFilter):
-    title = _("Porch Approved")
-    parameter_name = "porch_approved"
+# class PorchApprovedFilter(admin.SimpleListFilter):
+#     title = _("Porch Approved")
+#     parameter_name = "porch_approved"
 
-    def lookups(self, request, model_admin):
-        return (
-            ("yes", _("Approved")),
-            ("no", _("Not Approved")),
-        )
+#     def lookups(self, request, model_admin):
+#         return (
+#             ("yes", _("Approved")),
+#             ("no", _("Not Approved")),
+#         )
 
-    def queryset(self, request, queryset):
-        if self.value() == "yes":
-            return queryset.filter(porch__approved=True)
-        if self.value() == "no":
-            return queryset.filter(porch__approved=False)
-        return queryset
+#     def queryset(self, request, queryset):
+#         if self.value() == "yes":
+#             return queryset.filter(porch__approved=True)
+#         if self.value() == "no":
+#             return queryset.filter(porch__approved=False)
+#         return queryset
 
 @admin.register(Performance)
 class PerformanceAdmin(admin.ModelAdmin):
@@ -148,6 +148,6 @@ class PerformanceAdmin(admin.ModelAdmin):
         models.TimeField: {'widget': TimeInput},
     }
     autocomplete_fields		= ['performer']
-    list_filter = (PorchApprovedFilter,)
+    # list_filter = (PorchApprovedFilter,)
 
 admin.site.register(TempUpload)

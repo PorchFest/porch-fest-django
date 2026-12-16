@@ -69,7 +69,7 @@ class PerformancesListView(ListView):
 
 # Helper Function
 def get_filtered_performances(request):
-    qs = Performance.objects.filter(porch__approved=True)
+    qs = Performance.objects.filter(porch__status=Porch.Status.ACTIVE)
     filterset = PerformanceFilter(request.GET, queryset=qs)
     if filterset.is_valid():
         return filterset.qs.order_by('start_time').distinct()

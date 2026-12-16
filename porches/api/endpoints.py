@@ -8,7 +8,7 @@ class PorchMap(ListAPIView):
     filterset_class     = PorchMapFilter
     serializer_class    = PorchMapSerializer
     def get_queryset(self):
-        qs              = Porch.objects.filter(approved=True)
+        qs              = Porch.objects.filter(status=Porch.Status.ACTIVE)
         filterset       = PorchMapFilter(
             self.request.GET,
             queryset=qs,
