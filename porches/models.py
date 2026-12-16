@@ -17,6 +17,10 @@ class Porch(models.Model):
         EMAIL 			    = 'email', 'Email'
         PHONECALL 		    = 'phone', 'Phone Call'
         TEXTMESSAGE		    = 'text', 'Text Message'
+    class Status(models.TextChoices):
+        INACTIVE            = 'inactive', 'Inactive'
+        PENDING             = 'pending', 'Pending Approval'
+        ACTIVE              = 'active', 'Active'
 
     id 					    = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     name 				    = models.CharField(blank=True, max_length=255)
@@ -35,13 +39,15 @@ class Porch(models.Model):
     vendor                  = models.BooleanField(default=False)
     childrens_activities    = models.BooleanField(default=False)
     number_of_performances  = models.IntegerField(default=1)
-    after_party             = models.BooleanField(default=False)
-    parking                 = models.BooleanField(default=False)
-    info_booth              = models.BooleanField(default=False)
-    porta_potty             = models.BooleanField(default=False)
-    sponsored               = models.BooleanField(default=False)
-    drinking_water          = models.BooleanField(default=False)
-    bicycle_repair          = models.BooleanField(default=False)
+    # This is staked to remove:
+    # after_party             = models.BooleanField(default=False)
+    # parking                 = models.BooleanField(default=False)
+    # info_booth              = models.BooleanField(default=False)
+    # porta_potty             = models.BooleanField(default=False)
+    # sponsored               = models.BooleanField(default=False)
+    # drinking_water          = models.BooleanField(default=False)
+    # bicycle_repair          = models.BooleanField(default=False)
+    # End Staked
     neighbors_hosting       = models.BooleanField(default=False)
     other_info 		        = models.TextField(blank=True)
     coordinates 		    = gis_models.PointField(blank=True, null=True, geography=True)
@@ -51,6 +57,7 @@ class Porch(models.Model):
     zip_code                = models.CharField(blank=True, max_length=20)
     country                 = models.CharField(blank=True, max_length=100)
     approved       		    = models.BooleanField(default=False)
+    status                  = models.CharField(max_length=10, choices=Status.choices, default=Status.INACTIVE)
     created_at              = models.DateTimeField(auto_now_add=True)
     original_created_at     = models.DateTimeField(null=True, blank=True)
     slug                    = models.SlugField(unique=True, blank=True, max_length=255)
