@@ -7,10 +7,10 @@ from porches.models       import Performance
 from planyourday.models         import Itinerary
 from django.views.decorators.csrf import csrf_exempt
 
-class Performances(ListAPIView):
-    queryset            = Performance.objects.filter(porch__approved=True).distinct()
-    filterset_class     = PerformanceFilter
-    serializer_class    = PerformanceSerializer
+# class Performances(ListAPIView):
+#     queryset            = Performance.objects.filter(porch__approved=True).distinct()
+#     filterset_class     = PerformanceFilter
+#     serializer_class    = PerformanceSerializer
 
 # def create_itinerary(request):
 #     itinerary = Itinerary.objects.create()

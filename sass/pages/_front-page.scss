@@ -146,9 +146,7 @@ main.front-page-styles {
 
 
     section {
-
-        h1,
-        h2 {
+        h1,h2{
             font-family: $font__headers;
             font-size: 36px;
             font-weight: 700;
@@ -165,6 +163,9 @@ main.front-page-styles {
             font-weight: 400;
             line-height: 22px;
             letter-spacing: 0em;
+        }
+        &.colored{
+            background-color: $color-main-bg;
         }
     }
 

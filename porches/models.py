@@ -17,6 +17,10 @@ class Porch(models.Model):
         EMAIL 			    = 'email', 'Email'
         PHONECALL 		    = 'phone', 'Phone Call'
         TEXTMESSAGE		    = 'text', 'Text Message'
+    class Status(models.TextChoices):
+        INACTIVE            = 'inactive', 'Inactive'
+        PENDING             = 'pending', 'Pending Approval'
+        ACTIVE              = 'active', 'Active'
 
     id 					    = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     name 				    = models.CharField(blank=True, max_length=255)
@@ -35,13 +39,15 @@ class Porch(models.Model):
     vendor                  = models.BooleanField(default=False)
     childrens_activities    = models.BooleanField(default=False)
     number_of_performances  = models.IntegerField(default=1)
-    after_party             = models.BooleanField(default=False)
-    parking                 = models.BooleanField(default=False)
-    info_booth              = models.BooleanField(default=False)
-    porta_potty             = models.BooleanField(default=False)
-    sponsored               = models.BooleanField(default=False)
-    drinking_water          = models.BooleanField(default=False)
-    bicycle_repair          = models.BooleanField(default=False)
+    # This is staked to remove:
+    # after_party             = models.BooleanField(default=False)
+    # parking                 = models.BooleanField(default=False)
+    # info_booth              = models.BooleanField(default=False)
+    # porta_potty             = models.BooleanField(default=False)
+    # sponsored               = models.BooleanField(default=False)
+    # drinking_water          = models.BooleanField(default=False)
+    # bicycle_repair          = models.BooleanField(default=False)
+    # End Staked
     neighbors_hosting       = models.BooleanField(default=False)
     other_info 		        = models.TextField(blank=True)
     coordinates 		    = gis_models.PointField(blank=True, null=True, geography=True)
@@ -50,7 +56,8 @@ class Porch(models.Model):
     state                   = models.CharField(blank=True, max_length=100)
     zip_code                = models.CharField(blank=True, max_length=20)
     country                 = models.CharField(blank=True, max_length=100)
-    approved       		    = models.BooleanField(default=False)
+    # approved       		    = models.BooleanField(default=False)
+    status                  = models.CharField(max_length=10, choices=Status.choices, default=Status.PENDING)
     created_at              = models.DateTimeField(auto_now_add=True)
     original_created_at     = models.DateTimeField(null=True, blank=True)
     slug                    = models.SlugField(unique=True, blank=True, max_length=255)
@@ -62,28 +69,24 @@ class Porch(models.Model):
 
     def save(self, *args, **kwargs):
         self.slug = slugify(self.name)
-        is_approved = False
+        adding = False
         if not self._state.adding:
             prev = Porch.objects.get(pk=self.pk)
-            if not prev.approved and self.approved:
-                is_approved = True
-
+            adding = True
         super().save(*args, **kwargs)
-
-        if config('DEBUG') == False:
-            if is_approved:
+        if adding:
+            if prev.status == Porch.Status.PENDING and self.status == Porch.Status.ACTIVE and not self._state.adding:
                 html = render_to_string('emails/porch-approved-email.html', {
                     'name': self.owner_name,
                 })
                 email = EmailMessage(
-                    subject="Your Porch Has Been Approved! 🎉",
+                    subject="Your Porch Is Official! 🎉",
                     body=html,
                     from_email="Tower Porchfest <info@towerporchfest.org>",
                     to=[self.owner_email],
                 )
                 email.content_subtype = "html"
                 email.send(fail_silently=False)
-
     def __str__(self):
         return self.name
 

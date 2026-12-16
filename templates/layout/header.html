@@ -4,14 +4,14 @@
 		<ul class="main-menu">
 			<li><a href="{% url 'index' %}">Home</a></li>
 			<li><a href="{% url 'performer-signup' %}">Performer Signups</a></li>
-			<li><a href="{% url 'map' %}">Map</a></li>
-			<li><a href="{% url 'plan_your_day' %}">Plan Your Day</a></li>
+			{% comment %} <li><a href="{% url 'map' %}">Map</a></li> {% endcomment %}
+			{% comment %} <li><a href="{% url 'plan_your_day' %}">Plan Your Day</a></li> {% endcomment %}
 			<li><a href="{% url 'about' %}">FAQ</a></li>
 			<li><a href="https://towerporchfest.bigcartel.com/" target="_blank">Merch</a></li>
 			{% comment %} <li><a href="{% url 'porch-signup' %}">Porch Signups</a></li> {% endcomment %}
-			<li><a href="{% url 'volunteer' %}">Volunteer</a></li>
+			{% comment %} <li><a href="{% url 'volunteer' %}">Volunteer</a></li>
 			<li><a href="{% url 'sponsorship' %}">Sponsorship</a></li>
-			<li><a href="{% url 'donate' %}">Donate</a></li>
+			<li><a href="{% url 'donate' %}">Donate</a></li> {% endcomment %}
 		</ul>
 	</nav>
 </div>
@@ -26,8 +26,8 @@
 			<li><a href="https://towerporchfest.bigcartel.com/" target="_blank">Merch</a></li>
 			{% comment %} <li><a href="{% url 'porch-signup' %}">Porch Signups</a></li> {% endcomment %}
 			{% comment %} <li><a href="{% url 'volunteer' %}">Volunteer</a></li> {% endcomment %}
-			<li><a href="{% url 'sponsorship' %}">Sponsorship</a></li>
-			<li><a href="{% url 'donate' %}">Donate</a></li>
+			{% comment %} <li><a href="{% url 'sponsorship' %}">Sponsorship</a></li>
+			<li><a href="{% url 'donate' %}">Donate</a></li> {% endcomment %}
 		</ul>
 		<a href="#menu" class="mobile-menu-btn" id="mobile_toggle">Menu</a>
 	</nav>
@@ -38,6 +38,9 @@
     </div>
 	<div class="login-section">
 		{% if request.user.is_authenticated %}
+			{% if request.user.is_staff %}
+				<a href="{% url 'admin:index' %}">Admin Dashboard</a>
+			{% endif %}
 			<a href="{% url 'dashboard:dashboard' %}">Dashboard</a>
 			<form action="{% url 'dashboard:logout' %}" method="post">
 				{% csrf_token %}
