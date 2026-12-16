@@ -26,7 +26,7 @@ class Snapshot(APIView):
     Everything the mobile apps need to browse the festival offline, in one
     response: genres, performers, porches, performances and sponsors.
 
-    Only approved porches that have coordinates are included, along with the
+    Only active porches that have coordinates are included, along with the
     performances at those porches and the performers who play them. Every
     active sponsor is listed, whether or not it is attached to a porch.
 
@@ -55,13 +55,13 @@ class Snapshot(APIView):
 
         porches = (
             Porch.objects
-            .filter(approved=True, coordinates__isnull=False)
+            .filter(status=Porch.Status.ACTIVE, coordinates__isnull=False)
             .select_related("sponsor")
             .order_by("number", "name", "id")
         )
         performances = (
             Performance.objects
-            .filter(porch__approved=True, porch__coordinates__isnull=False)
+            .filter(porch__status=Porch.Status.ACTIVE, porch__coordinates__isnull=False)
             .order_by("start_time", "id")
         )
         performers = (

@@ -28,23 +28,31 @@ class SnapshotTests(TestCase):
             street_address="123 Olive Ave",
             city="Fresno",
             coordinates=Point(-119.805, 36.765),
-            approved=True,
-            porta_potty=True,
+            status=Porch.Status.ACTIVE,
+            childrens_activities=True,
         )
-        cls.unapproved = Porch.objects.create(
+        cls.pending = Porch.objects.create(
             name="Pending Porch",
             owner_name="Someone",
             owner_email="pending@example.com",
             street_address="1 Pending St",
             coordinates=Point(-119.8, 36.76),
-            approved=False,
+            status=Porch.Status.PENDING,
+        )
+        cls.inactive = Porch.objects.create(
+            name="Retired Porch",
+            owner_name="Someone",
+            owner_email="retired@example.com",
+            street_address="3 Former St",
+            coordinates=Point(-119.81, 36.77),
+            status=Porch.Status.INACTIVE,
         )
         cls.unplaced = Porch.objects.create(
             name="No Pin Porch",
             owner_name="Someone",
             owner_email="nopin@example.com",
             street_address="2 Nowhere St",
-            approved=True,
+            status=Porch.Status.ACTIVE,
         )
 
         cls.band = Performer.objects.create(
@@ -63,7 +71,7 @@ class SnapshotTests(TestCase):
             start_time=time(13, 0), end_time=time(13, 45),
         )
         Performance.objects.create(
-            porch=cls.unapproved, performer=cls.hidden_band, created_by=user,
+            porch=cls.pending, performer=cls.hidden_band, created_by=user,
             start_time=time(14, 0), end_time=time(14, 45),
         )
 
@@ -74,7 +82,7 @@ class SnapshotTests(TestCase):
         # No porch at all, and a porch that is not in the snapshot.
         cls.radio = Sponsor.objects.create(name="Valley Radio", logo="sponsors/logos/radio.jpg", level=0)
         cls.pending_sponsor = Sponsor.objects.create(
-            name="Pending Cafe", logo="sponsors/logos/cafe.jpg", porch=cls.unapproved, level=4,
+            name="Pending Cafe", logo="sponsors/logos/cafe.jpg", porch=cls.pending, level=4,
         )
         Sponsor.objects.create(name="Lapsed Sponsor", logo="sponsors/logos/lapsed.jpg", level=1, is_active=False)
 
@@ -94,7 +102,7 @@ class SnapshotTests(TestCase):
         self.assertEqual(porch["street_address"], "123 Olive Ave")
         self.assertAlmostEqual(porch["lat"], 36.765)
         self.assertAlmostEqual(porch["lng"], -119.805)
-        self.assertTrue(porch["porta_potty"])
+        self.assertTrue(porch["childrens_activities"])
         self.assertIsNone(porch["image_url"])
         self.assertEqual(porch["sponsor"]["name"], "Tower Yoga")
         self.assertEqual(porch["sponsor"]["logo_url"], "http://testserver/media/sponsors/logos/yoga.jpg")
@@ -117,9 +125,10 @@ class SnapshotTests(TestCase):
         for secret in ("owner@example.com", "Private Owner", "5550100", "band@example.com", "5550101"):
             self.assertNotIn(secret, body)
 
-    def test_unapproved_and_unplaced_porches_are_excluded(self):
+    def test_inactive_pending_and_unplaced_porches_are_excluded(self):
         body = self.client.get(URL).content.decode()
         self.assertNotIn("Pending Porch", body)
+        self.assertNotIn("Retired Porch", body)
         self.assertNotIn("No Pin Porch", body)
         self.assertNotIn("Unscheduled", body)
 

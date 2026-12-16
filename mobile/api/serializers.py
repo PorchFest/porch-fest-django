@@ -56,15 +56,8 @@ class PorchSerializer(serializers.ModelSerializer):
             "lng",
             "image_url",
             "sponsor",
-            "sponsored",
             "vendor",
             "childrens_activities",
-            "after_party",
-            "parking",
-            "info_booth",
-            "porta_potty",
-            "drinking_water",
-            "bicycle_repair",
         )
 
     def get_lat(self, obj):
@@ -111,6 +104,6 @@ class SponsorSerializer(serializers.ModelSerializer):
     def get_porch_id(self, obj):
         # Only point at porches that are in this snapshot, so clients never hold a dangling id.
         porch = obj.porch
-        if porch is None or not porch.approved or porch.coordinates is None:
+        if porch is None or porch.status != Porch.Status.ACTIVE or porch.coordinates is None:
             return None
         return str(porch.id)
