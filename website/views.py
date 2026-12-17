@@ -147,4 +147,4 @@ def volunteer(request):
 def sponsorship(request):
     return render(request, 'website/sponsorship.html')
 def donate(request):
-    return render(request, 'website/donate.html')
+    return render(request, 'pages/donate.html')
